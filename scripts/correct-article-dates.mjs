@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { articlePairs } from './content-routes.mjs';
+import { updated as revised } from './seo-content.mjs';
 
 const root = path.resolve('dist');
 const dates = {
@@ -15,7 +16,8 @@ const dates = {
 for (const pair of articlePairs) {
   const articleDates = dates[pair.id];
   if (!articleDates) continue;
-  const [published, modified] = articleDates;
+  const [published] = articleDates;
+  const modified = revised;
   for (const relative of [pair.enFile, pair.ptFile]) {
     const file = path.join(root, relative);
     if (!fs.existsSync(file)) throw new Error(`Missing article for date correction: ${relative}`);

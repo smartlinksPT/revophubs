@@ -46,6 +46,16 @@ for (const pair of pagePairs) for (const lang of ['en','pt']) {
     html = html.replace(old, seatParagraph[lang]);
   }
 
+  // Índice de guias: o artigo dos preços HubSpot não tinha entrada
+  if (pair.id === 'learn') {
+    const marker = pt ? '<a class="resource-card" href="/pt/learn/divida-semantica-crm/">' : '<a class="resource-card" href="/learn/semantic-debt/">';
+    if (!html.includes(marker)) throw new Error('Índice de guias: cartão de referência não encontrado');
+    const card = pt
+      ? '<a class="resource-card" href="/pt/learn/hubspot-pricing-creditos-emea/"><span class="resource-meta">CRM · HubSpot · 11 min</span><h3>Preços HubSpot 2026: como funcionam os seats e os créditos</h3><p>O que inclui cada edição na EMEA, quanto custa um crédito extra e o que muda para RevOps.</p><span class="card-action">Ler artigo →</span></a>'
+      : '<a class="resource-card" href="/learn/hubspot-pricing-credits-emea/"><span class="resource-meta">CRM · HubSpot · 11 min</span><h3>HubSpot pricing 2026: how seats and credits work</h3><p>What each edition includes in EMEA, what an extra credit costs and what changes for RevOps.</p><span class="card-action">Read article →</span></a>';
+    html = html.replace(marker, card + marker);
+  }
+
   // Subtítulos
   const map = { ...headings[lang], ...(pageHeadings[pair.id]?.[lang] || {}) };
   html = html.replace(/<h2([^>]*)>([^<]*)<\/h2>/g, (all,attrs,text) => map[text.trim()] ? `<h2${attrs}>${map[text.trim()]}</h2>` : all);

@@ -71,6 +71,11 @@ for (const pair of pagePairs) {
   }
 }
 
+for (const [index, key] of [['learn/index.html','enPath'],['pt/learn/index.html','ptPath']]) {
+  const source = fs.readFileSync(path.join(root, index), 'utf8').match(/<main[\s\S]*<\/main>/)[0];
+  for (const pair of pagePairs.filter(item => item.type === 'Article')) if (!source.includes(`href="${pair[key]}"`)) errors.push(`${index}: guide missing from the index ${pair[key]}`);
+}
+
 const homeSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const ptHomeSource = fs.readFileSync(path.join(root, 'pt/index.html'), 'utf8');
 for (const [label, source] of [['index.html', homeSource], ['pt/index.html', ptHomeSource]]) {

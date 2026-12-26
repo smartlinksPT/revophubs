@@ -3,17 +3,17 @@ export const site = 'https://revophubs.com';
 const staticDefs = [
   ['home','index.html','/','pt/index.html','/pt/','WebPage','Home','Início','/markdown/index.md','/pt/markdown/index.md'],
   ['learn','learn/index.html','/learn/','pt/learn/index.html','/pt/learn/','CollectionPage','Learn','Aprender','/markdown/learn.md','/pt/markdown/learn.md'],
-  ['hubs','hubs.html','/hubs.html','pt/hubs.html','/pt/hubs.html','CollectionPage','Hubs','Hubs','/markdown/hubs.md','/pt/markdown/hubs.md'],
-  ['fundamentals','fundamentals.html','/fundamentals.html','pt/fundamentals.html','/pt/fundamentals.html','CollectionPage','Fundamentals','Fundamentos','/markdown/fundamentals.md','/pt/markdown/fundamentals.md'],
-  ['ai-revops','ai-revops.html','/ai-revops.html','pt/ai-revops.html','/pt/ai-revops.html','TechArticle','Hubs','Hubs','/markdown/ai-revops.md','/pt/markdown/ai-revops.md'],
-  ['ai-tools','ai-tools.html','/ai-tools.html','pt/ai-tools.html','/pt/ai-tools.html','CollectionPage','Tools','Ferramentas','/markdown/ai-tools.md','/pt/markdown/ai-tools.md'],
-  ['tools','tools.html','/tools.html','pt/tools.html','/pt/tools.html','CollectionPage','Tools','Ferramentas','/markdown/tools.md','/pt/markdown/tools.md'],
+  ['hubs','hubs.html','/hubs','pt/hubs.html','/pt/hubs','CollectionPage','Hubs','Hubs','/markdown/hubs.md','/pt/markdown/hubs.md'],
+  ['fundamentals','fundamentals.html','/fundamentals','pt/fundamentals.html','/pt/fundamentals','CollectionPage','Fundamentals','Fundamentos','/markdown/fundamentals.md','/pt/markdown/fundamentals.md'],
+  ['ai-revops','ai-revops.html','/ai-revops','pt/ai-revops.html','/pt/ai-revops','TechArticle','Hubs','Hubs','/markdown/ai-revops.md','/pt/markdown/ai-revops.md'],
+  ['ai-tools','ai-tools.html','/ai-tools','pt/ai-tools.html','/pt/ai-tools','CollectionPage','Tools','Ferramentas','/markdown/ai-tools.md','/pt/markdown/ai-tools.md'],
+  ['tools','tools.html','/tools','pt/tools.html','/pt/tools','CollectionPage','Tools','Ferramentas','/markdown/tools.md','/pt/markdown/tools.md'],
   ['semantic-debt-audit','tools/semantic-debt-audit/index.html','/tools/semantic-debt-audit/','pt/tools/semantic-debt-audit/index.html','/pt/tools/semantic-debt-audit/','WebApplication','Tools','Ferramentas','/markdown/tools/semantic-debt-audit.md','/pt/markdown/tools/semantic-debt-audit.md'],
-  ['research','research.html','/research.html','pt/research.html','/pt/research.html','WebPage','Research','Investigação','/markdown/research.md','/pt/markdown/research.md'],
-  ['about','about.html','/about.html','pt/about.html','/pt/about.html','AboutPage','Home','Início','/markdown/about.md','/pt/markdown/about.md'],
-  ['model','model.html','/model.html','pt/model.html','/pt/model.html','TechArticle','Methodology','Metodologia','/markdown/model.md','/pt/markdown/model.md'],
-  ['assessment','assessment.html','/assessment.html','pt/assessment.html','/pt/assessment.html','WebApplication','Tools','Ferramentas','/markdown/assessment.md','/pt/markdown/assessment.md'],
-  ['readiness','readiness.html','/readiness.html','pt/readiness.html','/pt/readiness.html','WebApplication','Tools','Ferramentas','/markdown/readiness.md','/pt/markdown/readiness.md']
+  ['research','research.html','/research','pt/research.html','/pt/research','WebPage','Research','Investigação','/markdown/research.md','/pt/markdown/research.md'],
+  ['about','about.html','/about','pt/about.html','/pt/about','AboutPage','Home','Início','/markdown/about.md','/pt/markdown/about.md'],
+  ['model','model.html','/model','pt/model.html','/pt/model','TechArticle','Methodology','Metodologia','/markdown/model.md','/pt/markdown/model.md'],
+  ['assessment','assessment.html','/assessment','pt/assessment.html','/pt/assessment','WebApplication','Tools','Ferramentas','/markdown/assessment.md','/pt/markdown/assessment.md'],
+  ['readiness','readiness.html','/readiness','pt/readiness.html','/pt/readiness','WebApplication','Tools','Ferramentas','/markdown/readiness.md','/pt/markdown/readiness.md']
 ];
 
 export const articlePairs = [

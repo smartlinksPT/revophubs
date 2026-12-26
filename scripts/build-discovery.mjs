@@ -3,7 +3,8 @@ import path from 'node:path';
 import { site, pagePairs, articlePairs } from './content-routes.mjs';
 
 const root = path.resolve('dist');
-const lastmod = '2026-10-03';
+import { updated as lastmod } from './seo-content.mjs';
+
 
 function fileFor(pair, language) {
   return path.join(root, language === 'pt' ? pair.ptFile : pair.enFile);
@@ -38,7 +39,7 @@ fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="
 
 fs.writeFileSync(path.join(root, 'robots.txt'), `# RevOpsHubs welcomes search crawlers and user-directed AI agents.\n# The Content-Signal preference permits search and real-time AI input, but not model training.\nUser-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: ${site}/sitemap.xml\nHost: revophubs.com\n`);
 
-fs.writeFileSync(path.join(root, '_headers'), `/*\n  Content-Signal: search=yes, ai-input=yes, ai-train=no\n  Link: </sitemap.xml>; rel="sitemap"; type="application/xml", </llms.txt>; rel="alternate"; type="text/plain"\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/markdown/*\n  Content-Type: text/markdown; charset=utf-8\n\n/pt/markdown/*\n  Content-Type: text/markdown; charset=utf-8\n`);
+fs.writeFileSync(path.join(root, '_headers'), `/*\n  Content-Signal: search=yes, ai-input=yes, ai-train=no\n  Link: </sitemap.xml>; rel="sitemap"; type="application/xml", </llms.txt>; rel="alternate"; type="text/plain"\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/markdown/*\n  Content-Type: text/markdown; charset=utf-8\n  X-Robots-Tag: noindex\n\n/pt/markdown/*\n  Content-Type: text/markdown; charset=utf-8\n  X-Robots-Tag: noindex\n`);
 
 for (const language of ['en','pt']) {
   const isPt = language === 'pt';

@@ -1,12 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { site, pagePairs, articlePairs } from './content-routes.mjs';
+import { updated, keywordsPt } from './seo-content.mjs';
+
+const brand = / (?:—|\|) RevOpsHubs$/;
 
 const root = path.resolve('dist');
 
 const sectionPaths = {
-  en: { Learn:'/learn/', Hubs:'/hubs.html', Fundamentals:'/fundamentals.html', Tools:'/tools.html', Research:'/research.html', Methodology:'/model.html' },
-  pt: { Aprender:'/pt/learn/', Hubs:'/pt/hubs.html', Fundamentos:'/pt/fundamentals.html', Ferramentas:'/pt/tools.html', Investigação:'/pt/research.html', Metodologia:'/pt/model.html' }
+  en: { Learn:'/learn/', Hubs:'/hubs', Fundamentals:'/fundamentals', Tools:'/tools', Research:'/research', Methodology:'/model' },
+  pt: { Aprender:'/pt/learn/', Hubs:'/pt/hubs', Fundamentos:'/pt/fundamentals', Ferramentas:'/pt/tools', Investigação:'/pt/research', Metodologia:'/pt/model' }
 };
 
 const aboutById = {
@@ -27,10 +30,10 @@ function itemsFor(pair, language) {
   const pick = item => language === 'pt' ? item.ptPath : item.enPath;
   if (pair.id === 'learn') return articlePairs.map(pick);
   if (pair.id === 'hubs') return language === 'pt'
-    ? ['/pt/model.html#strategy','/pt/model.html#process','/pt/model.html#crm','/pt/model.html#data','/pt/model.html#automation','/pt/ai-revops.html']
-    : ['/model.html#strategy','/model.html#process','/model.html#crm','/model.html#data','/model.html#automation','/ai-revops.html'];
-  if (pair.id === 'fundamentals') return [pick(article('what-is-revops')),pick(article('revenue-system')),language === 'pt' ? '/pt/model.html' : '/model.html',language === 'pt' ? '/pt/assessment.html' : '/assessment.html'];
-  if (pair.id === 'tools') return language === 'pt' ? ['/pt/assessment.html','/pt/model.html','/pt/readiness.html','/pt/ai-tools.html'] : ['/assessment.html','/model.html','/readiness.html','/ai-tools.html'];
+    ? ['/pt/model#strategy','/pt/model#process','/pt/model#crm','/pt/model#data','/pt/model#automation','/pt/ai-revops']
+    : ['/model#strategy','/model#process','/model#crm','/model#data','/model#automation','/ai-revops'];
+  if (pair.id === 'fundamentals') return [pick(article('what-is-revops')),pick(article('revenue-system')),language === 'pt' ? '/pt/model' : '/model',language === 'pt' ? '/pt/assessment' : '/assessment'];
+  if (pair.id === 'tools') return language === 'pt' ? ['/pt/assessment','/pt/model','/pt/readiness','/pt/ai-tools'] : ['/assessment','/model','/readiness','/ai-tools'];
   return null;
 }
 
@@ -47,7 +50,7 @@ function breadcrumb(pair, language, title, canonical) {
     const sectionPath = sectionPaths[language][section];
     if (sectionPath) elements.push({ '@type':'ListItem', position:2, name:section, item:`${site}${sectionPath}` });
   }
-  if (canonical !== elements.at(-1).item) elements.push({ '@type':'ListItem', position:elements.length + 1, name:title, item:canonical });
+  if (canonical !== elements.at(-1).item) elements.push({ '@type':'ListItem', position:elements.length + 1, name:title.replace(brand,''), item:canonical });
   return { '@type':'BreadcrumbList', '@id':`${canonical}#breadcrumb`, itemListElement:elements };
 }
 
@@ -77,9 +80,10 @@ for (const pair of pagePairs) {
 
     if (pair.type === 'Article' || pair.type === 'TechArticle') {
       Object.assign(pageNode, {
-        headline:title.replace(/ — RevOpsHubs$/,''), datePublished:'2026-09-20', dateModified:'2026-10-03',
+        headline:title.replace(brand,''), datePublished:'2026-09-20', dateModified:updated,
         author:{ '@id':`${site}/#organization` }, mainEntityOfPage:canonical, articleSection:section,
-        keywords:pair.keywords || aboutById[pair.id]
+        keywords:(isPt && keywordsPt[pair.id]) || pair.keywords || aboutById[pair.id],
+        image:`${site}/assets/og-${language}.png`
       });
     }
     if (pair.type === 'WebApplication') Object.assign(pageNode, { applicationCategory:'BusinessApplication', operatingSystem:'Web', isAccessibleForFree:true, offers:{ '@type':'Offer', price:'0', priceCurrency:'EUR' }, featureList:featuresById[pair.id] });
@@ -91,7 +95,7 @@ for (const pair of pagePairs) {
     const kind = pair.type === 'Article' || pair.type === 'TechArticle' ? 'article' : 'website';
     const englishUrl = `${site}${pair.enPath}`;
     const portugueseUrl = `${site}${pair.ptPath}`;
-    const generated = `<!-- SEO:generated:start -->\n<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">\n<meta name="author" content="SmartLinks">\n<meta property="og:type" content="${kind}">\n<meta property="og:title" content="${title.replaceAll('"','&quot;')}">\n<meta property="og:description" content="${description.replaceAll('"','&quot;')}">\n<meta property="og:url" content="${canonical}">\n<meta property="og:site_name" content="RevOpsHubs">\n<meta property="og:locale" content="${isPt ? 'pt_PT' : 'en_GB'}">\n<meta name="twitter:card" content="summary">\n<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n<link rel="alternate" type="application/atom+xml" href="${isPt ? '/pt/feed.xml' : '/feed.xml'}" title="RevOpsHubs feed">\n<link rel="alternate" type="text/plain" href="${isPt ? '/pt/llms.txt' : '/llms.txt'}" title="LLM content index">\n<link rel="alternate" type="text/markdown" href="${markdown}" title="Markdown version">\n<link rel="alternate" hreflang="en" href="${englishUrl}">\n<link rel="alternate" hreflang="pt-PT" href="${portugueseUrl}">\n<link rel="alternate" hreflang="x-default" href="${englishUrl}">\n<script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@graph':graph })}</script>\n<!-- SEO:generated:end -->\n`;
+    const generated = `<!-- SEO:generated:start -->\n<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">\n<meta name="author" content="SmartLinks">\n<meta property="og:type" content="${kind}">\n<meta property="og:title" content="${title.replaceAll('"','&quot;')}">\n<meta property="og:description" content="${description.replaceAll('"','&quot;')}">\n<meta property="og:url" content="${canonical}">\n<meta property="og:site_name" content="RevOpsHubs">\n<meta property="og:locale" content="${isPt ? 'pt_PT' : 'en_GB'}">\n<meta property="og:image" content="${site}/assets/og-${language}.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${isPt ? 'RevOpsHubs, uma iniciativa da SmartLinks' : 'RevOpsHubs, a SmartLinks initiative'}">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n<link rel="alternate" type="application/atom+xml" href="${isPt ? '/pt/feed.xml' : '/feed.xml'}" title="RevOpsHubs feed">\n<link rel="alternate" type="text/plain" href="${isPt ? '/pt/llms.txt' : '/llms.txt'}" title="LLM content index">\n<link rel="alternate" type="text/markdown" href="${markdown}" title="Markdown version">\n<link rel="alternate" hreflang="en" href="${englishUrl}">\n<link rel="alternate" hreflang="pt-PT" href="${portugueseUrl}">\n<link rel="alternate" hreflang="x-default" href="${englishUrl}">\n<script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@graph':graph })}</script>\n<!-- SEO:generated:end -->\n`;
 
     html = html.replace('</head>', `${generated}</head>`);
     fs.writeFileSync(file, html);

@@ -23,6 +23,10 @@ for (const pair of pagePairs) {
       } else {
         html = html.replace(/<\/h1>/, '</h1>' + byline);
       }
+      const dates = html.match(/"datePublished":"([^"]+)","dateModified":"([^"]+)"/);
+      const day = value => new Intl.DateTimeFormat(pt ? 'pt-PT' : 'en-GB', { day:'numeric', month:'long', year:'numeric', timeZone:'UTC' }).format(new Date(value));
+      const stamp = `<p class="article-byline" data-dates>${pt ? 'Publicado em' : 'Published'} <time datetime="${dates[1]}">${day(dates[1])}</time> · ${pt ? 'Atualizado em' : 'Updated'} <time datetime="${dates[2]}">${day(dates[2])}</time></p>`;
+      html = html.replace(/<p class="article-byline"(?: data-dates)?>(?:(?!<\/p>)[\s\S])*<\/p>/, '').replace(byline, byline + stamp);
       html = html.replace(/<meta name="author" content="[^"]*">/g, '<meta name="author" content="Rui Martins">');
       articles++;
     }
@@ -37,13 +41,13 @@ for (const pair of pagePairs) {
       return '<script type="application/ld+json">' + JSON.stringify(data) + '</script>';
     });
     const attribution = pt
-      ? `RevOpsHubs é uma iniciativa de investigação e educação da SmartLinks, liderada por ${links(pt)}.`
+      ? `A RevOpsHubs é uma iniciativa de investigação e educação da SmartLinks, liderada por ${links(pt)}.`
       : `RevOpsHubs is a research and education initiative by SmartLinks, led by ${links(pt)}.`;
     html = html.replace(/(<div class="shell footer-bottom"><span>)[\s\S]*?(<\/span>)/, (_, a, b) => a + attribution + b);
     if (pair.id === 'about') {
       html = html.replace(/<p data-project-author="rui-martins">[\s\S]*?<\/p>/g, '');
       const bio = pt
-        ? `O RevOpsHubs é liderado por ${links(pt)}. Rui Martins escreve sobre Revenue Operations, CRM, automação e inteligência artificial aplicada ao crescimento das empresas.`
+        ? `A RevOpsHubs é liderada por ${links(pt)}. Rui Martins escreve sobre Revenue Operations, CRM, automação e inteligência artificial aplicada ao crescimento das empresas.`
         : `RevOpsHubs is led by ${links(pt)}. Rui Martins writes about Revenue Operations, CRM, automation and artificial intelligence applied to business growth.`;
       html = html.replace(/(<p class="page-intro">[\s\S]*?<\/p>)/, '$1' + `<p data-project-author="rui-martins">${bio}</p>`);
     }

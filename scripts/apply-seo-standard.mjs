@@ -30,6 +30,31 @@ const note = {
   pt:'Este artigo foi produzido com o apoio de inteligência artificial generativa e revisto por especialistas da SmartLinks, nomeadamente pelo autor do artigo.'
 };
 
+// Ligações recíprocas entre o plano de 30 dias e os guias portugueses.
+const pilotGuides = new Map([
+  ['ai-ready-revenue-system', 'Verificar se os dados e processos estão preparados para a IA'],
+  ['workflow-vs-agent', 'Decidir entre um fluxo de trabalho e um agente de IA'],
+  ['agent-operating-contract', 'Definir o que o agente pode fazer sem aprovação'],
+  ['shadow-agents', 'Identificar agentes que a equipa usa sem supervisão']
+]);
+const pilotPage = pagePairs.find(p => p.id === 'ai-revops');
+function linkPilot(html, pair) {
+  if (pair === pilotPage) {
+    const links = Array.from(pilotGuides, ([id, label]) => {
+      const guide = pagePairs.find(p => p.id === id);
+      return `<a href="${guide.ptPath}">${label} →</a>`;
+    });
+    const section = `<section class="content-section" id="guias-piloto"><div class="shell"><div class="content-title"><h2>Como preparar o piloto de IA em RevOps</h2></div><div class="next-reading-grid">${links.join('')}</div></div></section>`;
+    if (!html.includes('id="pilot"') || !html.includes('</main>')) throw new Error('Secção do piloto em falta');
+    return html.replace('</main>', section + '</main>');
+  }
+  if (!pilotGuides.has(pair.id)) return html;
+  const grid = '<div class="next-reading-grid">';
+  if (!html.includes(grid)) throw new Error('Faltam leituras relacionadas em ' + pair.ptPath);
+  const link = `<a href="${pilotPage.ptPath}#pilot">Como testar a IA em RevOps durante 30 dias →</a>`;
+  return html.replace(grid, grid + link);
+}
+
 for (const pair of pagePairs) for (const lang of ['en','pt']) {
   const pt = lang === 'pt';
   const file = path.join(root, pt ? pair.ptFile : pair.enFile);
@@ -88,6 +113,7 @@ for (const pair of pagePairs) for (const lang of ['en','pt']) {
     if (!end.test(html)) throw new Error(`Fim do artigo não encontrado: ${pair.id}/${lang}`);
     html = html.replace(end, `<div class="ai-note"><p>${note[lang]}</p></div></div></article>`);
   }
+  if (pt) html = linkPilot(html, pair);
   html = clean(html).replace('</head>', '<link rel="stylesheet" href="/seo-standard.css" data-seo-standard></head>');
   fs.writeFileSync(file, html);
 }

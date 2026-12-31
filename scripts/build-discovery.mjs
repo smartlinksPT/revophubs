@@ -32,7 +32,10 @@ for (const pair of pagePairs) {
     const url = urlFor(pair, language);
     const en = urlFor(pair, 'en');
     const pt = urlFor(pair, 'pt');
-    sitemapRows.push(`  <url><loc>${url}</loc><lastmod>${lastmod}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="pt-PT" href="${pt}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/></url>`);
+    // A data do sitemap também inclui as alterações de ligação entre guias.
+    const linked = language === 'pt' && ['ai-revops','ai-ready-revenue-system','workflow-vs-agent','agent-operating-contract','shadow-agents'].includes(pair.id);
+    const modified = linked && lastmod < '2026-12-31' ? '2026-12-31' : lastmod;
+    sitemapRows.push(`  <url><loc>${url}</loc><lastmod>${modified}</lastmod><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="pt-PT" href="${pt}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/></url>`);
   }
 }
 fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapRows.join('\n')}\n</urlset>\n`);
